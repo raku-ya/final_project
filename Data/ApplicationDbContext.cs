@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using final_project.Models;
-using final_project.Models.Enums;
+using FinalProject.Models;
+using FinalProject.Models.Enums;
 
-namespace final_project.Data
+namespace FinalProject.Data
 {
     public class ApplicationDbContext : IdentityDbContext<Account>
     {

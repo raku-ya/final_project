@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using final_project.Models;
-using final_project.Services;
-using final_project.ViewModels;
+using FinalProject.Models;
+using FinalProject.Services;
+using FinalProject.ViewModels;
 
-namespace final_project.Controllers
+namespace FinalProject.Controllers
 {
     [Authorize(Policy = "AdminOnly")]
     public class AdminController : Controller

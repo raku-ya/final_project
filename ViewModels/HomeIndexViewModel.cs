@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace final_project.Models.ViewModels
+namespace FinalProject.Models.ViewModels
 {
     public class HomeIndexViewModel
     {

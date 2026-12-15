@@ -1,7 +1,7 @@
-using final_project.Models.Enums;
-using final_project.Models.ViewModels;
+using FinalProject.Models.Enums;
+using FinalProject.Models.ViewModels;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public interface IHomeService
     {

@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using final_project.Data;
-using final_project.Models;
-using final_project.Models.Enums;
+using FinalProject.Data;
+using FinalProject.Models;
+using FinalProject.Models.Enums;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public class AdminService : IAdminService
     {

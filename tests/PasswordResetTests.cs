@@ -4,12 +4,12 @@ using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
-using final_project.Data;
-using final_project.Models;
-using final_project.Services;
+using FinalProject.Data;
+using FinalProject.Models;
+using FinalProject.Services;
 using Xunit;
 
-namespace final_project.Tests
+namespace FinalProject.Tests
 {
     public class PasswordResetTests
     {

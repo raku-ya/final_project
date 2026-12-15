@@ -1,7 +1,7 @@
-using final_project.Models;
-using final_project.ViewModels;
+using FinalProject.Models;
+using FinalProject.ViewModels;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public interface IStoreService
     {

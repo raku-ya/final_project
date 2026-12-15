@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using final_project.Data;
+using FinalProject.Data;
 
 #nullable disable
 
-namespace final_project.Migrations;
+namespace FinalProject.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
 [Migration("20261124023458_InitialSetup")]
@@ -158,7 +158,7 @@ partial class _20261124023458_InitialSetup
                 b.ToTable("AspNetUserTokens");
             });
 
-        modelBuilder.Entity("final_project.Models.Account", b =>
+        modelBuilder.Entity("FinalProject.Models.Account", b =>
             {
                 b.Property<string>("Id")
                     .HasColumnType("nvarchar(450)");
@@ -237,7 +237,7 @@ partial class _20261124023458_InitialSetup
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -246,7 +246,7 @@ partial class _20261124023458_InitialSetup
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -261,7 +261,7 @@ partial class _20261124023458_InitialSetup
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -270,7 +270,7 @@ partial class _20261124023458_InitialSetup
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)

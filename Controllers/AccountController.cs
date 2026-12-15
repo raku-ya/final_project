@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Text;
 using System;
-using final_project.Models.Enums;
-using final_project.Services;
-using final_project.ViewModels;
+using FinalProject.Models.Enums;
+using FinalProject.Services;
+using FinalProject.ViewModels;
 
-namespace final_project.Controllers
+namespace FinalProject.Controllers
 {
     public class AccountController : Controller
     {

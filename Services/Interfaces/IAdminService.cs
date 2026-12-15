@@ -1,6 +1,6 @@
-using final_project.Models;
+using FinalProject.Models;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public interface IAdminService
     {

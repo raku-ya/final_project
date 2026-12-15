@@ -2,10 +2,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using final_project.Models;
-using final_project.Services;
+using FinalProject.Models;
+using FinalProject.Services;
 
-namespace final_project.Controllers
+namespace FinalProject.Controllers
 {
     [Authorize(Policy = "StoreOnly")]
     [EnableRateLimiting("image-uploads")]

@@ -1,4 +1,4 @@
-namespace final_project.Models.Enums
+namespace FinalProject.Models.Enums
 {
     public static class AppRoles
     {

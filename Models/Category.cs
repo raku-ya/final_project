@@ -1,4 +1,4 @@
-namespace final_project.Models
+namespace FinalProject.Models
 {
     public class Category
     {

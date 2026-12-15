@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using final_project.Data;
-using final_project.Models;
-using final_project.Models.Enums;
-using final_project.Models.ViewModels;
+using FinalProject.Data;
+using FinalProject.Models;
+using FinalProject.Models.Enums;
+using FinalProject.Models.ViewModels;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public class HomeService : IHomeService
     {

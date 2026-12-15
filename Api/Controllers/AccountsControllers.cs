@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace final_project.Api.Controllers
+namespace FinalProject.Api.Controllers
 {
     [ApiController]
     [Route("api/v1/[controller]")]
