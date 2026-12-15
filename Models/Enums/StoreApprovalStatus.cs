@@ -1,5 +1,5 @@
 
-namespace final_project.Models.Enums
+namespace FinalProject.Models.Enums
 {
     public enum StoreApprovalStatus
     {

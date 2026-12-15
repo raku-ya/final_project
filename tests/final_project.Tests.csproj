@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../final_project.csproj" />
+    <ProjectReference Include="../FinalProject.csproj" />
   </ItemGroup>
 
 </Project>

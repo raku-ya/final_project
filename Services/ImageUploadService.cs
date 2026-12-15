@@ -3,10 +3,10 @@ using System.Data.Common;
 using Azure;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using final_project.Data;
-using final_project.Models;
+using FinalProject.Data;
+using FinalProject.Models;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public sealed class ImageUploadService : IImageUploadService
     {

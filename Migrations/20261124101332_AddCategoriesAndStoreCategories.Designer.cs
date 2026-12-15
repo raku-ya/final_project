@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using final_project.Data;
+using FinalProject.Data;
 
 #nullable disable
 
-namespace final_project.Migrations;
+namespace FinalProject.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
 [Migration("20261124101332_AddCategoriesAndStoreCategories")]
@@ -158,7 +158,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                 b.ToTable("AspNetUserTokens");
             });
 
-        modelBuilder.Entity("final_project.Models.Account", b =>
+        modelBuilder.Entity("FinalProject.Models.Account", b =>
             {
                 b.Property<string>("Id")
                     .HasColumnType("nvarchar(450)");
@@ -230,7 +230,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                 b.ToTable("AspNetUsers");
             });
 
-        modelBuilder.Entity("final_project.Models.Category", b =>
+        modelBuilder.Entity("FinalProject.Models.Category", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
@@ -251,7 +251,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                 b.ToTable("Categories");
             });
 
-        modelBuilder.Entity("final_project.Models.Customer", b =>
+        modelBuilder.Entity("FinalProject.Models.Customer", b =>
             {
                 b.Property<string>("AccountId")
                     .HasColumnType("nvarchar(450)");
@@ -266,7 +266,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                 b.ToTable("Customers");
             });
 
-        modelBuilder.Entity("final_project.Models.Store", b =>
+        modelBuilder.Entity("FinalProject.Models.Store", b =>
             {
                 b.Property<string>("AccountId")
                     .HasColumnType("nvarchar(450)");
@@ -308,7 +308,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                 b.ToTable("Stores");
             });
 
-        modelBuilder.Entity("final_project.Models.StoreCategory", b =>
+        modelBuilder.Entity("FinalProject.Models.StoreCategory", b =>
             {
                 b.Property<string>("StoreId")
                     .HasColumnType("nvarchar(450)");
@@ -334,7 +334,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -343,7 +343,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -358,7 +358,7 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -367,33 +367,33 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("final_project.Models.Customer", b =>
+        modelBuilder.Entity("FinalProject.Models.Customer", b =>
             {
-                b.HasOne("final_project.Models.Account", "Account")
+                b.HasOne("FinalProject.Models.Account", "Account")
                     .WithOne("Customer")
-                    .HasForeignKey("final_project.Models.Customer", "AccountId")
+                    .HasForeignKey("FinalProject.Models.Customer", "AccountId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.Navigation("Account");
             });
 
-        modelBuilder.Entity("final_project.Models.Store", b =>
+        modelBuilder.Entity("FinalProject.Models.Store", b =>
             {
-                b.HasOne("final_project.Models.Account", "Account")
+                b.HasOne("FinalProject.Models.Account", "Account")
                     .WithOne("Store")
-                    .HasForeignKey("final_project.Models.Store", "AccountId")
+                    .HasForeignKey("FinalProject.Models.Store", "AccountId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("final_project.Models.Account", "ReviewedBy")
+                b.HasOne("FinalProject.Models.Account", "ReviewedBy")
                     .WithMany()
                     .HasForeignKey("ReviewedByAccountId")
                     .OnDelete(DeleteBehavior.NoAction);
@@ -403,15 +403,15 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                 b.Navigation("ReviewedBy");
             });
 
-        modelBuilder.Entity("final_project.Models.StoreCategory", b =>
+        modelBuilder.Entity("FinalProject.Models.StoreCategory", b =>
             {
-                b.HasOne("final_project.Models.Category", "Category")
+                b.HasOne("FinalProject.Models.Category", "Category")
                     .WithMany("StoreCategories")
                     .HasForeignKey("CategoryId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("final_project.Models.Store", "Store")
+                b.HasOne("FinalProject.Models.Store", "Store")
                     .WithMany("StoreCategories")
                     .HasForeignKey("StoreId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -422,19 +422,19 @@ partial class _20261124101332_AddCategoriesAndStoreCategories
                 b.Navigation("Store");
             });
 
-        modelBuilder.Entity("final_project.Models.Account", b =>
+        modelBuilder.Entity("FinalProject.Models.Account", b =>
             {
                 b.Navigation("Customer");
 
                 b.Navigation("Store");
             });
 
-        modelBuilder.Entity("final_project.Models.Category", b =>
+        modelBuilder.Entity("FinalProject.Models.Category", b =>
             {
                 b.Navigation("StoreCategories");
             });
 
-        modelBuilder.Entity("final_project.Models.Store", b =>
+        modelBuilder.Entity("FinalProject.Models.Store", b =>
             {
                 b.Navigation("StoreCategories");
             });

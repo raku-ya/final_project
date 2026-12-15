@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using final_project.Data;
+using FinalProject.Data;
 
 #nullable disable
 
-namespace final_project.Migrations;
+namespace FinalProject.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
 [Migration("20261124074929_AddCustomerAndStoreProfiles")]
@@ -158,7 +158,7 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
                 b.ToTable("AspNetUserTokens");
             });
 
-        modelBuilder.Entity("final_project.Models.Account", b =>
+        modelBuilder.Entity("FinalProject.Models.Account", b =>
             {
                 b.Property<string>("Id")
                     .HasColumnType("nvarchar(450)");
@@ -230,7 +230,7 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
                 b.ToTable("AspNetUsers");
             });
 
-        modelBuilder.Entity("final_project.Models.Customer", b =>
+        modelBuilder.Entity("FinalProject.Models.Customer", b =>
             {
                 b.Property<string>("AccountId")
                     .HasColumnType("nvarchar(450)");
@@ -245,7 +245,7 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
                 b.ToTable("Customers");
             });
 
-        modelBuilder.Entity("final_project.Models.Store", b =>
+        modelBuilder.Entity("FinalProject.Models.Store", b =>
             {
                 b.Property<string>("AccountId")
                     .HasColumnType("nvarchar(450)");
@@ -298,7 +298,7 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -307,7 +307,7 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -322,7 +322,7 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -331,33 +331,33 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
             {
-                b.HasOne("final_project.Models.Account", null)
+                b.HasOne("FinalProject.Models.Account", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("final_project.Models.Customer", b =>
+        modelBuilder.Entity("FinalProject.Models.Customer", b =>
             {
-                b.HasOne("final_project.Models.Account", "Account")
+                b.HasOne("FinalProject.Models.Account", "Account")
                     .WithOne("Customer")
-                    .HasForeignKey("final_project.Models.Customer", "AccountId")
+                    .HasForeignKey("FinalProject.Models.Customer", "AccountId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.Navigation("Account");
             });
 
-        modelBuilder.Entity("final_project.Models.Store", b =>
+        modelBuilder.Entity("FinalProject.Models.Store", b =>
             {
-                b.HasOne("final_project.Models.Account", "Account")
+                b.HasOne("FinalProject.Models.Account", "Account")
                     .WithOne("Store")
-                    .HasForeignKey("final_project.Models.Store", "AccountId")
+                    .HasForeignKey("FinalProject.Models.Store", "AccountId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("final_project.Models.Account", "ReviewedBy")
+                b.HasOne("FinalProject.Models.Account", "ReviewedBy")
                     .WithMany()
                     .HasForeignKey("ReviewedByAccountId")
                     .OnDelete(DeleteBehavior.NoAction);
@@ -367,7 +367,7 @@ partial class _20261124074929_AddCustomerAndStoreProfiles
                 b.Navigation("ReviewedBy");
             });
 
-        modelBuilder.Entity("final_project.Models.Account", b =>
+        modelBuilder.Entity("FinalProject.Models.Account", b =>
             {
                 b.Navigation("Customer");
 

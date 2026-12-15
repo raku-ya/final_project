@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace final_project.ViewModels
+namespace FinalProject.ViewModels
 {
     public class StoreHourViewModel
     {

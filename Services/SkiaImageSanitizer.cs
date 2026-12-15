@@ -1,6 +1,6 @@
 using SkiaSharp;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public sealed class SkiaImageSanitizer : IImageSanitizer
     {

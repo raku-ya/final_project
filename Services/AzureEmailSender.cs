@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Extensions.Options;
 using System.Net.Http;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public class AzureEmailSender: IEmailSender
     {

@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using final_project.Models;
-using final_project.Models.Enums;
-using final_project.Models.ViewModels;
-using final_project.Services;
+using FinalProject.Models;
+using FinalProject.Models.Enums;
+using FinalProject.Models.ViewModels;
+using FinalProject.Services;
 
-namespace final_project.Controllers
+namespace FinalProject.Controllers
 {
     public class HomeController : Controller
     {

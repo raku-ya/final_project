@@ -1,6 +1,6 @@
-using final_project.Models.Enums;
+using FinalProject.Models.Enums;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public enum AccountLoginStatus
     {

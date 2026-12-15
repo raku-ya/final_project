@@ -1,6 +1,6 @@
-using final_project.Models;
+using FinalProject.Models;
 
-namespace final_project.ViewModels
+namespace FinalProject.ViewModels
 {
     public class StoreIndexViewModel
     {

@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using final_project.Data;
-using final_project.Models;
-using final_project.Models.Enums;
-using final_project.Services;
+using FinalProject.Data;
+using FinalProject.Models;
+using FinalProject.Models.Enums;
+using FinalProject.Services;
 using Xunit;
 
-namespace final_project.Tests
+namespace FinalProject.Tests
 {
     public class AdminServiceTests
     {

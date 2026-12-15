@@ -1,4 +1,4 @@
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public sealed class AzureFileStorageOptions
     {

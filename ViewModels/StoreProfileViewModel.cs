@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
-namespace final_project.ViewModels
+namespace FinalProject.ViewModels
 {
     public class StoreProfileViewModel
     {

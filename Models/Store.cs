@@ -1,7 +1,7 @@
 
-using final_project.Models.Enums;
+using FinalProject.Models.Enums;
 
-namespace final_project.Models
+namespace FinalProject.Models
 {
     public class Store
     {

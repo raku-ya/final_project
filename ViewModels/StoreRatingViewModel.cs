@@ -1,7 +1,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
-namespace final_project.Models.ViewModels
+namespace FinalProject.Models.ViewModels
 {
     public class StoreRatingViewModel
     {

@@ -2,7 +2,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public class AcsEmailOptions
 {

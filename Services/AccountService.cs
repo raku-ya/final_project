@@ -2,13 +2,13 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using System.Text;
-using final_project.Data;
-using final_project.Models;
-using final_project.Models.Enums;
+using FinalProject.Data;
+using FinalProject.Models;
+using FinalProject.Models.Enums;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using System.Text.Encodings.Web;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public class AccountService : IAccountService
     {

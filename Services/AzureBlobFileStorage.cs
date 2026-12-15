@@ -4,7 +4,7 @@ using Azure.Storage.Sas;
 using Azure;
 using Microsoft.Extensions.Options;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public sealed class AzureBlobFileStorage : IFileStorage
     {

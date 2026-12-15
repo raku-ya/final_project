@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace final_project.Services
+namespace FinalProject.Services
 {
     public interface IAccountService
     {
