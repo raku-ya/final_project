@@ -1,4 +1,4 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using System.Text;
 using FinalProject.Controllers;
 using FinalProject.Models.Enums;
@@ -375,7 +375,7 @@ public class AccountControllerTests
     [Fact]
     public async Task RegisterStore_RedirectsAuthenticatedUsers_AndCreatesStoreWhenAnonymous()
     {
-        var (storeUserCtrl, _, _) = CreateController(authenticated: true, role: "Store");
+        var (storeUserCtrl, _, _) = CreateController(authenticated: true, role: AppRoles.Store);
         var storeGet = Assert.IsType<RedirectToActionResult>(storeUserCtrl.RegisterStore());
         Assert.Equal("Store", storeGet.ControllerName);
 

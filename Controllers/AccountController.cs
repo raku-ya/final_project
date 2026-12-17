@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Text;
@@ -254,7 +254,7 @@ namespace FinalProject.Controllers
         public IActionResult RegisterStore()
         {
             if (User.Identity?.IsAuthenticated == true)
-                return RedirectToAction("Index", User.IsInRole("Store") ? "Store" : "Home");
+                return RedirectToAction("Index", User.IsInRole(AppRoles.Store) ? "Store" : "Home");
 
             return View();
         }
@@ -265,7 +265,7 @@ namespace FinalProject.Controllers
         public async Task<IActionResult> RegisterStore(StoreRegisterViewModel model)
         {
             if (User.Identity?.IsAuthenticated == true)
-                return RedirectToAction("Index", User.IsInRole("Store") ? "Store" : "Home");
+                return RedirectToAction("Index", User.IsInRole(AppRoles.Store) ? "Store" : "Home");
 
             if (!ModelState.IsValid)
                 return View(model);
