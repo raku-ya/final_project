@@ -12,15 +12,18 @@ namespace FinalProject.Services
         private readonly ApplicationDbContext _context;
         private readonly IFileStorage _fileStorage;
         private readonly ILogger<HomeService> _logger;
+        private readonly TimeProvider _timeProvider;
 
         public HomeService(
             ApplicationDbContext context,
             IFileStorage fileStorage,
-            ILogger<HomeService> logger)
+            ILogger<HomeService> logger,
+            TimeProvider timeProvider)
         {
             _context = context;
             _fileStorage = fileStorage;
             _logger = logger;
+            _timeProvider = timeProvider;
         }
 
         public async Task<StoreApprovalStatus?> GetStoreApprovalStatusAsync(
@@ -124,7 +127,7 @@ namespace FinalProject.Services
                 .OrderBy(category => category.Name)
                 .ToListAsync();
 
-            var phNow = DateTime.UtcNow.AddHours(8);
+            var phNow = _timeProvider.GetUtcNow().UtcDateTime.AddHours(8);
             var today = phNow.DayOfWeek;
             var currentTime = TimeOnly.FromDateTime(phNow);
 
@@ -348,14 +351,14 @@ namespace FinalProject.Services
                     CustomerId = customer.AccountId,
                     Score = score,
                     Comment = NormalizeComment(comment),
-                    CreatedAt = DateTime.UtcNow
+                    CreatedAt = _timeProvider.GetUtcNow().UtcDateTime
                 });
             }
             else
             {
                 existingRating.Score = score;
                 existingRating.Comment = NormalizeComment(comment);
-                existingRating.UpdatedAt = DateTime.UtcNow;
+                existingRating.UpdatedAt = _timeProvider.GetUtcNow().UtcDateTime;
             }
 
             try

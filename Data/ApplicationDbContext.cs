@@ -68,9 +68,6 @@ namespace FinalProject.Data
                     .HasMaxLength(150)
                     .IsRequired();
 
-                entity.Property(s => s.Description)
-                    .HasColumnType("nvarchar(max)");
-
                 entity.Property(s => s.ApprovalStatus)
                     .HasConversion<int>()
                     .HasDefaultValue(StoreApprovalStatus.Pending);
@@ -130,9 +127,6 @@ namespace FinalProject.Data
                 entity.Property(i => i.Name)
                     .HasMaxLength(150)
                     .IsRequired();
-
-                entity.Property(i => i.Description)
-                    .HasColumnType("nvarchar(max)");
 
                 entity.Property(i => i.Price)
                     .HasPrecision(8, 2)
@@ -301,7 +295,7 @@ namespace FinalProject.Data
 
                         table.HasCheckConstraint(
                             "CK_FileMetadata_ContentType_Webp",
-                            "[ContentType] = N'image/webp'");
+                            "[ContentType] = 'image/webp'");
                     });
             });
         }
