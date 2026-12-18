@@ -264,16 +264,20 @@ namespace FinalProject.Services
         }
 
         private async Task DeleteAccountAsync(Account account, string role)
-        {
-            var deleteResult = await _userManager.DeleteAsync(account);
+{
+    var persistedAccount = await _userManager.FindByIdAsync(account.Id);
+    if (persistedAccount == null)
+        return;
 
-            if (!deleteResult.Succeeded)
-            {
-                _logger.LogError(
-                    "Failed to clean up an account after {Role} registration failed: {Errors}",
-                    role,
-                    string.Join("; ", deleteResult.Errors.Select(e => e.Description)));
-            }
-        }
+    var deleteResult = await _userManager.DeleteAsync(persistedAccount);
+
+    if (!deleteResult.Succeeded)
+    {
+        _logger.LogError(
+            "Failed to clean up an account after {Role} registration failed: {Errors}",
+            role,
+            string.Join("; ", deleteResult.Errors.Select(e => e.Description)));
+    }
+}
     }
 }
