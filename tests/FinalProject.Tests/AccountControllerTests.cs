@@ -390,12 +390,12 @@ public class AccountControllerTests
     [Test]
     public async Task RegisterStore_RedirectsAuthenticatedUsers_AndCreatesStoreWhenAnonymous()
     {
-        var (storeUserCtrl, _, _) = CreateController(authenticated: true, role: "Store");
+        var (storeUserCtrl, _, _) = CreateController(authenticated: true, role: AppRoles.Store);
         var storeGetResult = storeUserCtrl.RegisterStore();
         Assert.That(storeGetResult, Is.InstanceOf<RedirectToActionResult>());
         Assert.That(((RedirectToActionResult)storeGetResult).ControllerName, Is.EqualTo("Store"));
 
-        var (custUserCtrl, _, _) = CreateController(authenticated: true, role: "Customer");
+        var (custUserCtrl, _, _) = CreateController(authenticated: true, role: AppRoles.Customer);
         var custPostResult = await custUserCtrl.RegisterStore(new StoreRegisterViewModel());
         Assert.That(custPostResult, Is.InstanceOf<RedirectToActionResult>());
         Assert.That(((RedirectToActionResult)custPostResult).ControllerName, Is.EqualTo("Home"));
