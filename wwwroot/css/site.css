@@ -219,3 +219,27 @@ input[type="password"]::-ms-clear {
 .lfs-hour-row:last-of-type {
     border-bottom: none;
 }
+
+/* Brand Icon & Accent */
+.lfs-brand-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.lfs-brand-accent {
+    color: var(--lfs-lime);
+}
+
+/* Centered Status Card (Check your email / Password reset) */
+.lfs-status-card {
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    background-color: var(--lfs-surface);
+    border: 1px solid var(--lfs-border);
+    border-radius: var(--lfs-radius);
+    padding: 3rem 2.25rem;
+    text-align: center;
+    box-shadow: var(--lfs-shadow);
+}

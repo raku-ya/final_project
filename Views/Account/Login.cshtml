@@ -1,78 +1,106 @@
 @model FinalProject.ViewModels.LoginViewModel
 @{
-    ViewData["Title"] = "Log in";
+    var passwordResetMessage = TempData["PasswordResetMessage"] as string;
+    bool isCheckEmail = passwordResetMessage == "Password reset instructions sent successfully.";
+    bool isPasswordResetDone = passwordResetMessage == "Your password has been reset. You can now sign in.";
+
+    ViewData["Title"] = isCheckEmail
+        ? "Check your email"
+        : isPasswordResetDone
+            ? "Password reset"
+            : "Log in";
 }
 
-<div class="lfs-auth-wrap">
-    <div class="w-100" style="max-width: 880px;">
-        <div class="d-md-none mb-3">
-            <h1 class="lfs-page-title mb-1">Log in</h1>
-            <p class="text-muted small mb-0">One login for customers, store owners, and administrators. We take you to the right place after you log in.</p>
-        </div>
-@if (TempData["PasswordResetMessage"] is string passwordResetMessage)
+@if (isCheckEmail)
 {
-    <div class="alert alert-info" role="status">
-        @passwordResetMessage
+    <div class="lfs-status-card" role="status">
+        <h1 class="h3 fw-bold mb-2">Check your email</h1>
+        <p class="small text-muted mb-4">
+            If an account exists for that email, we've sent a link to reset your password.<br />
+            The link works for a limited time.
+        </p>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-lfs-primary px-4 py-2">Back to log in</a>
     </div>
 }
-
-        <div class="lfs-auth-card row g-0">
-            <div class="col-md-5 lfs-auth-left d-none d-md-flex">
-                <h1 class="h3 fw-bold mb-2">One login for everyone</h1>
-                <p class="small mb-0" style="color: #243813;">
-                    Customers, store owners, and administrators all sign in here. We take you to the right place after you log in.
-                </p>
+else if (isPasswordResetDone)
+{
+    <div class="lfs-status-card" role="status">
+        <h1 class="h3 fw-bold mb-2">Your password has been reset</h1>
+        <p class="small text-muted mb-4">
+            You can now log in with your new password.
+        </p>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-lfs-primary px-4 py-2">Log in</a>
+    </div>
+}
+else
+{
+    <div class="lfs-auth-wrap">
+        <div class="w-100" style="max-width: 880px;">
+            <div class="d-md-none mb-3">
+                <h1 class="lfs-page-title mb-1">Log in</h1>
+                <p class="text-muted small mb-0">One login for customers and store owners. We take you to the right place after you log in.</p>
             </div>
-            <div class="col-md-7 lfs-auth-right">
-                <h2 class="h4 fw-bold mb-3 d-none d-md-block">Log in</h2>
-                <form asp-controller="Account" asp-action="Login" method="post">
-                    @Html.AntiForgeryToken()
-                    <div asp-validation-summary="ModelOnly" class="lfs-banner-error"></div>
 
-                    <div class="mb-3">
-                        <label asp-for="Email" class="lfs-field-label d-block">Email</label>
-                        <input asp-for="Email" type="email" class="lfs-input" placeholder="name@example.com" required />
-                        <span asp-validation-for="Email"></span>
-                    </div>
+            @if (!string.IsNullOrWhiteSpace(passwordResetMessage))
+            {
+                <div class="lfs-banner-success" role="status">
+                    @passwordResetMessage
+                </div>
+            }
 
-                    <div class="mb-3">
-                        <div class="lfs-pw-header">
-                            <label asp-for="Password" class="lfs-field-label mb-0">Password</label>
-                            <button type="button" class="lfs-pw-toggle" data-pw-toggle="LoginPassword">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                </svg>
-                                <span class="lfs-pw-toggle-text">Show Password</span>
-                            </button>
+            <div class="lfs-auth-card row g-0">
+                <div class="col-md-5 lfs-auth-left d-none d-md-flex">
+                    <h1 class="h3 fw-bold mb-2">Welcome back</h1>
+                    <p class="small mb-0" style="color: #243813;">
+                       Log in to find stalls or manage your store. We'll take you to the right page.
+                    </p>
+                </div>
+                <div class="col-md-7 lfs-auth-right">
+                    <h2 class="h4 fw-bold mb-3 d-none d-md-block">Log in</h2>
+                    <form asp-controller="Account" asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="lfs-banner-error"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="lfs-field-label d-block">Email</label>
+                            <input asp-for="Email" type="email" class="lfs-input" placeholder="name@example.com" required />
+                            <span asp-validation-for="Email"></span>
                         </div>
-                        <input asp-for="Password" id="LoginPassword" type="password" class="lfs-input" placeholder="Enter your password" autocomplete="current-password" required />
-                        <span asp-validation-for="Password"></span>
-                    </div>
 
-                    <div class="form-check mb-3">
-                        <input asp-for="RememberMe" class="form-check-input" />
-                        <label asp-for="RememberMe" class="form-check-label small">Remember me</label>
-                    </div>
+                        <div class="mb-3">
+                            <div class="lfs-pw-header">
+                                <label asp-for="Password" class="lfs-field-label mb-0">Password</label>
+                                <button type="button" class="lfs-pw-toggle" data-pw-toggle="LoginPassword">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span class="lfs-pw-toggle-text">Show Password</span>
+                                </button>
+                            </div>
+                            <input asp-for="Password" id="LoginPassword" type="password" class="lfs-input" placeholder="Enter your password" autocomplete="current-password" required />
+                            <span asp-validation-for="Password"></span>
+                        </div>
 
-                    <button type="submit" class="btn btn-lfs-primary w-100 py-2 mb-3">Log in</button>
+                        <div class="form-check mb-3">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label small">Remember me</label>
+                        </div>
 
-                    <p class="text-muted mb-1 d-none d-md-block" style="font-size: 0.78rem;">
-                        Customers, store owners, and admins use the same login.
-                    </p>
-                    <p class="small text-muted mb-0">
-                        Don't have an account? <a asp-controller="Account" asp-action="Register" class="fw-semibold" style="color: var(--lfs-forest);">Register</a>
-                    </p>
-                    <p class="small text-muted mb-0">
-                        <a asp-controller="Account" asp-action="ForgotPassword" class="fw-semibold" style="color: var(--lfs-forest);">Reset Password</a>
-                    </p>
-                </form>
+                        <button type="submit" class="btn btn-lfs-primary w-100 py-2 mb-3">Log in</button>
 
-
+                        <p class="small text-muted mb-0">
+                            Don't have an account? <a asp-controller="Account" asp-action="Register" class="fw-semibold" style="color: var(--lfs-forest);">Register</a>
+                        </p>
+                        <p class="small text-muted mb-0 mt-1">
+                            <a asp-controller="Account" asp-action="ForgotPassword" class="fw-semibold" style="color: var(--lfs-forest);">Forgot password?</a>
+                        </p>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
