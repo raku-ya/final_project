@@ -249,11 +249,20 @@ else
                                     <input type="hidden" name="categoryFilters" id="mob_cat_@category.Id" value="@val" />
                                     <div class="lfs-tristate w-100 justify-content-between">
                                         <input type="radio" id="m_any_@category.Id" name="m_radio_@category.Id" value="any" checked="@(string.IsNullOrEmpty(category.Selection))" onchange="document.getElementById('mob_cat_@category.Id').value=''" />
-                                        <label for="m_any_@category.Id" class="flex-fill text-center">Any</label>
+                                        <label for="m_any_@category.Id" class="flex-fill text-center">
+                                            <span class="desktop-text">Any</span>
+                                            <span class="mobile-text">~</span>
+                                        </label>
                                         <input type="radio" id="m_inc_@category.Id" name="m_radio_@category.Id" value="include" checked="@(category.Selection == "include")" onchange="document.getElementById('mob_cat_@category.Id').value='include:@category.Id'" />
-                                        <label for="m_inc_@category.Id" class="flex-fill text-center">Include</label>
+                                        <label for="m_inc_@category.Id" class="flex-fill text-center">
+                                            <span class="desktop-text">Include</span>
+                                            <span class="mobile-text">+</span>
+                                        </label>
                                         <input type="radio" id="m_exc_@category.Id" name="m_radio_@category.Id" value="exclude" checked="@(category.Selection == "exclude")" onchange="document.getElementById('mob_cat_@category.Id').value='exclude:@category.Id'" />
-                                        <label for="m_exc_@category.Id" class="flex-fill text-center">Exclude</label>
+                                        <label for="m_exc_@category.Id" class="flex-fill text-center">
+                                            <span class="desktop-text">Exclude</span>
+                                            <span class="mobile-text">-</span>
+                                        </label>
                                     </div>
                                 </div>
                             }
