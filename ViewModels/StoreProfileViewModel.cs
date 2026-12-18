@@ -15,6 +15,8 @@ namespace FinalProject.ViewModels
         [BindNever]
         public string? CoverImageUrl { get; set; }
 
+        [Range(1, int.MaxValue, ErrorMessage = "Stall number must be positive")]
+        [Display(Name = "Stall number")]
         public int? StallNumber { get; set; }
     }
 }
