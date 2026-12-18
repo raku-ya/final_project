@@ -243,3 +243,19 @@ input[type="password"]::-ms-clear {
     text-align: center;
     box-shadow: var(--lfs-shadow);
 }
+
+.desktop-text {
+    display: none;
+}
+.mobile-text {
+    display: inline;
+}
+
+@media (min-width: 768px) {
+    .desktop-text {
+        display: inline;
+    }
+    .mobile-text {
+        display: none;
+    }
+}
